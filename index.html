@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Que Horas São? — Consulte e compare horários atuais de cidades ao redor do mundo em relação ao horário de Brasília.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none';">
+  <title>QUE HORAS SÃO? — Relógio Mundial e Fusos Horários</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1 class="site-title">QUE HORAS SÃO?</h1>
+        </div>
+        <div class="header-actions">
+          <p class="site-edition">Referência Horária Internacional</p>
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            aria-label="Alternar para modo escuro"
+            aria-pressed="false"
+            title="Alternar tema"
+          >
+            <span class="theme-icon-slot is-sun" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="4"></line>
+                <line x1="12" y1="20" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4" y2="12"></line>
+                <line x1="20" y1="12" x2="22" y2="12"></line>
+                <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+                <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+              </svg>
+            </span>
+            <span class="theme-icon-slot is-moon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Relógio principal em destaque: Brasília -->
+      <section class="hero-card" aria-labelledby="hero-city-name">
+        <div class="hero-top-bar">
+          <span class="badge badge-primary">Horário de Referência</span>
+          <div class="hero-meta">
+            <span id="hero-period" class="period-pill" aria-label="Período do dia"></span>
+            <span id="hero-offset" class="utc-pill">UTC-3</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-identity">
+            <h2 id="hero-city-name" class="hero-city">Brasília</h2>
+            <p class="hero-region">Distrito Federal, Brasil &middot; <span id="hero-iana">America/Sao_Paulo</span></p>
+          </div>
+
+          <div class="hero-clock-row">
+            <time id="hero-time" class="hero-time" aria-live="off">--:--:--</time>
+            <p id="hero-date" class="hero-date">Carregando data...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Horários pelo mundo + Pesquisa integrada -->
+      <section class="world-section" aria-labelledby="world-section-title">
+        <div class="section-header">
+          <div class="section-heading-group">
+            <span class="section-kicker">Comparador Global</span>
+            <h2 id="world-section-title" class="section-title">Horários pelo mundo</h2>
+          </div>
+
+          <div class="search-wrapper">
+            <label for="city-search" class="visually-hidden">Pesquisar cidade ou país</label>
+            <div class="search-input-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="city-search"
+                class="search-input"
+                placeholder="Adicionar cidade (ex: Lisboa, Seul, Dubai...)"
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+                maxlength="60"
+                aria-expanded="false"
+                aria-controls="search-results"
+              >
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="Limpar pesquisa"
+                hidden
+              >
+                Limpar
+              </button>
+            </div>
+
+            <div
+              id="search-results"
+              class="search-results"
+              role="region"
+              aria-label="Resultados da pesquisa de cidades"
+              hidden
+            ></div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <p id="cities-count" class="cities-count">5 cidades exibidas</p>
+          <div class="toolbar-actions">
+            <label for="sort-select" class="visually-hidden">Ordenar cidades</label>
+            <select id="sort-select" class="sort-select" aria-label="Ordenar cidades">
+              <option value="custom">Ordem personalizada</option>
+              <option value="offset-asc">Fuso: menor para maior</option>
+              <option value="offset-desc">Fuso: maior para menor</option>
+              <option value="name-asc">Nome: A – Z</option>
+            </select>
+            <button type="button" id="reset-btn" class="btn-secondary" hidden>
+              Restaurar padrão
+            </button>
+          </div>
+        </div>
+
+        <!-- Grade de cards das cidades -->
+        <div id="cities-grid" class="cities-grid"></div>
+
+        <div id="empty-board" class="empty-state" hidden>
+          <p class="empty-state-title">Nenhuma cidade selecionada</p>
+          <p class="empty-state-text">Utilize o campo de pesquisa acima para adicionar cidades ou restaure a seleção inicial.</p>
+          <button type="button" id="empty-restore-btn" class="btn-primary">
+            Restaurar cidades padrão
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>QUE HORAS SÃO? &mdash; Cálculo local via fusos oficiais IANA com ajuste automático de horário de verão.</p>
+    </footer>
+
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
